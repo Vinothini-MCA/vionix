@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="VIONIX - Innovating the Future Through Code. Premium tech company portfolio showcasing cutting-edge AI, Web Development, Cloud, and Open Source projects."/>
+<meta name="keywords" content="VIONIX, tech, AI, web development, cloud, open source, portfolio"/>
+<meta property="og:title" content="VIONIX - Innovating the Future Through Code"/>
+<meta property="og:description" content="Premium tech company portfolio with cutting-edge projects."/>
+<title>VIONIX | Innovating the Future Through Code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+<style>
+:root{
+--c-blue:#00d4ff;
+--c-purple:#a855f7;
+--c-pink:#ec4899;
+--c-dark:#020408;
+--c-dark2:#06090f;
+--c-dark3:#0a0e1a;
+--c-glass:rgba(255,255,255,0.04);
+--c-glass2:rgba(255,255,255,0.07);
+--c-border:rgba(0,212,255,0.15);
+--c-border2:rgba(168,85,247,0.2);
+--glow-blue:0 0 20px rgba(0,212,255,0.4),0 0 40px rgba(0,212,255,0.2);
+--glow-purple:0 0 20px rgba(168,85,247,0.4),0 0 40px rgba(168,85,247,0.2);
+--glow-text:0 0 10px rgba(0,212,255,0.8),0 0 20px rgba(0,212,255,0.5),0 0 40px rgba(0,212,255,0.3);
+--font-display:'Orbitron',monospace;
+--font-body:'Rajdhani',sans-serif;
+--font-mono:'Share Tech Mono',monospace;
+--transition:0.3s cubic-bezier(0.4,0,0.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{
+background:var(--c-dark);
+color:#e0e8ff;
+font-family:var(--font-body);
+font-size:17px;
+line-height:1.6;
+overflow-x:hidden;
+cursor:none;
+}
+/* CUSTOM CURSOR */
+#cursor{
+position:fixed;width:12px;height:12px;
+background:var(--c-blue);
+border-radius:50%;
+pointer-events:none;z-index:99999;
+transform:translate(-50%,-50%);
+transition:transform 0.1s,width 0.2s,height 0.2s,opacity 0.2s;
+box-shadow:var(--glow-blue);
+mix-blend-mode:screen;
+}
+#cursor-trail{
+position:fixed;width:32px;height:32px;
+border:1px solid rgba(0,212,255,0.4);
+border-radius:50%;
+pointer-events:none;z-index:99998;
+transform:translate(-50%,-50%);
+transition:left 0.15s ease,top 0.15s ease,width 0.3s,height 0.3s,border-color 0.3s;
+}
+body:has(a:hover) #cursor,body:has(button:hover) #cursor{width:20px;height:20px}
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--c-dark2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--c-blue),var(--c-purple));border-radius:2px}
+/* PARTICLES */
+#particles-canvas{
+position:fixed;top:0;left:0;width:100%;height:100%;
+pointer-events:none;z-index:0;opacity:0.6;
+}
+/* LOADING SCREEN */
+#loading{
+position:fixed;inset:0;
+background:var(--c-dark);
+z-index:100000;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+gap:24px;
+transition:opacity 0.8s ease,visibility 0.8s ease;
+}
+#loading.hidden{opacity:0;visibility:hidden}
+.loading-logo{
+font-family:var(--font-display);
+font-size:clamp(40px,8vw,80px);
+font-weight:900;
+letter-spacing:0.15em;
+background:linear-gradient(135deg,var(--c-blue),var(--c-purple),var(--c-blue));
+background-size:200% 200%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+background-clip:text;
+animation:logoGradient 2s ease infinite,logoPulse 1.5s ease-in-out infinite;
+}
+@keyframes logoGradient{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+@keyframes logoPulse{
+0%,100%{filter:drop-shadow(0 0 20px rgba(0,212,255,0.6))}
+50%{filter:drop-shadow(0 0 40px rgba(168,85,247,0.8))}
+}
+.loading-bar-wrap{width:200px;height:2px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden}
+.loading-bar{height:100%;background:linear-gradient(90deg,var(--c-blue),var(--c-purple));border-radius:2px;animation:loadBar 2s ease forwards}
+@keyframes loadBar{0%{width:0%}100%{width:100%}}
+.loading-text{font-family:var(--font-mono);font-size:12px;color:rgba(0,212,255,0.6);letter-spacing:0.3em;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* NAVIGATION */
+nav{
+position:fixed;top:0;left:0;right:0;z-index:1000;
+padding:0 32px;height:72px;
+display:flex;align-items:center;justify-content:space-between;
+background:rgba(2,4,8,0.8);
+backdrop-filter:blur(20px);
+border-bottom:1px solid var(--c-border);
+transition:var(--transition);
+}
+nav.scrolled{background:rgba(2,4,8,0.95);box-shadow:0 4px 30px rgba(0,0,0,0.5)}
+.nav-logo{
+font-family:var(--font-display);
+font-size:22px;font-weight:900;
+letter-spacing:0.2em;
+background:linear-gradient(90deg,var(--c-blue),var(--c-purple));
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+text-shadow:none;filter:drop-shadow(0 0 8px rgba(0,212,255,0.5));
+text-decoration:none;
+}
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-links a{
+font-family:var(--font-body);font-size:14px;font-weight:600;
+letter-spacing:0.1em;color:rgba(224,232,255,0.7);
+text-decoration:none;padding:8px 16px;
+border-radius:6px;
+transition:var(--transition);
+text-transform:uppercase;
+position:relative;overflow:hidden;
+}
+.nav-links a::before{
+content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+width:0;height:1px;
+background:linear-gradient(90deg,var(--c-blue),var(--c-purple));
+transition:width var(--transition);
+}
+.nav-links a:hover{color:var(--c-blue)}
+.nav-links a:hover::before{width:80%}
+.nav-right{display:flex;align-items:center;gap:12px}
+.theme-toggle{
+background:var(--c-glass);border:1px solid var(--c-border);
+color:var(--c-blue);padding:8px 14px;border-radius:6px;
+cursor:none;font-size:16px;transition:var(--transition);
+}
+.theme-toggle:hover{background:rgba(0,212,255,0.1);box-shadow:var(--glow-blue)}
+.hamburger{
+display:none;flex-direction:column;gap:5px;
+background:none;border:none;cursor:none;padding:8px;
+}
+.hamburger span{
+width:24px;height:2px;
+background:var(--c-blue);border-radius:2px;
+transition:var(--transition);display:block;
+}
+.mobile-menu{
+display:none;position:fixed;
+top:72px;left:0;right:0;
+background:rgba(2,4,8,0.97);
+backdrop-filter:blur(20px);
+border-bottom:1px solid var(--c-border);
+padding:24px;
+flex-direction:column;gap:8px;
+z-index:999;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+font-family:var(--font-body);font-size:16px;font-weight:600;
+letter-spacing:0.1em;color:rgba(224,232,255,0.7);
+text-decoration:none;padding:12px 16px;
+text-transform:uppercase;
+border-radius:8px;
+transition:var(--transition);
+}
+.mobile-menu a:hover{background:var(--c-glass);color:var(--c-blue)}
+
+/* SECTIONS COMMON */
+section{position:relative;z-index:1}
+.container{max-width:1200px;margin:0 auto;padding:0 32px}
+.section-header{text-align:center;margin-bottom:64px}
+.section-tag{
+display:inline-block;
+font-family:var(--font-mono);font-size:12px;
+letter-spacing:0.3em;color:var(--c-blue);
+text-transform:uppercase;margin-bottom:16px;
+padding:4px 16px;border:1px solid rgba(0,212,255,0.3);
+border-radius:100px;background:rgba(0,212,255,0.05);
+}
+.section-title{
+font-family:var(--font-display);
+font-size:clamp(28px,5vw,48px);
+font-weight:700;letter-spacing:0.05em;
+line-height:1.1;
+background:linear-gradient(135deg,#fff 0%,var(--c-blue) 50%,var(--c-purple) 100%);
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+margin-bottom:16px;
+}
+.section-sub{color:rgba(224,232,255,0.5);font-size:16px;max-width:520px;margin:0 auto;line-height:1.7}
+
+/* HERO */
+#hero{
+min-height:100vh;display:flex;align-items:center;justify-content:center;
+padding:80px 32px;text-align:center;
+position:relative;overflow:hidden;
+}
+.hero-bg-orb{
+position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none;
+}
+.orb1{width:600px;height:600px;background:rgba(0,212,255,0.08);top:-200px;left:-200px;animation:orbFloat 8s ease-in-out infinite}
+.orb2{width:500px;height:500px;background:rgba(168,85,247,0.1);bottom:-100px;right:-100px;animation:orbFloat 10s ease-in-out infinite reverse}
+.orb3{width:300px;height:300px;background:rgba(0,212,255,0.06);top:50%;left:50%;transform:translate(-50%,-50%);animation:orbPulse 6s ease-in-out infinite}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-40px) scale(1.05)}}
+@keyframes orbPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.3)}}
+.hero-content{position:relative;z-index:2;max-width:900px;margin:0 auto}
+.hero-eyebrow{
+font-family:var(--font-mono);font-size:13px;
+letter-spacing:0.4em;color:rgba(0,212,255,0.7);
+text-transform:uppercase;margin-bottom:32px;
+animation:fadeUp 1s ease 0.2s both;
+}
+.hero-logo-wrap{
+margin-bottom:32px;
+animation:fadeUp 1s ease 0.3s both;
+}
+.hero-logo-img{
+width:clamp(200px,30vw,320px);
+filter:drop-shadow(0 0 30px rgba(0,212,255,0.4)) drop-shadow(0 0 60px rgba(168,85,247,0.3));
+animation:logoFloat 6s ease-in-out infinite;
+}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero-tagline{
+font-family:var(--font-display);
+font-size:clamp(14px,3vw,20px);
+font-weight:500;letter-spacing:0.2em;
+color:rgba(224,232,255,0.6);
+margin-bottom:48px;
+text-transform:uppercase;
+animation:fadeUp 1s ease 0.5s both;
+}
+.hero-tagline span{
+background:linear-gradient(90deg,var(--c-blue),var(--c-purple));
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-btns{
+display:flex;flex-wrap:wrap;gap:16px;justify-content:center;
+animation:fadeUp 1s ease 0.7s both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.btn{
+display:inline-flex;align-items:center;gap:10px;
+padding:14px 32px;border-radius:8px;
+font-family:var(--font-body);font-size:15px;font-weight:700;
+letter-spacing:0.1em;text-transform:uppercase;
+text-decoration:none;cursor:none;
+transition:var(--transition);position:relative;overflow:hidden;
+}
+.btn::before{
+content:'';position:absolute;inset:0;
+background:linear-gradient(135deg,transparent,rgba(255,255,255,0.1),transparent);
+transform:translateX(-100%);
+transition:transform 0.5s ease;
+}
+.btn:hover::before{transform:translateX(100%)}
+.btn-primary{
+background:linear-gradient(135deg,var(--c-blue),var(--c-purple));
+color:#fff;border:none;
+box-shadow:0 0 30px rgba(0,212,255,0.3);
+}
+.btn-primary:hover{
+box-shadow:0 0 50px rgba(0,212,255,0.5),0 0 80px rgba(168,85,247,0.3);
+transform:translateY(-2px);
+}
+.btn-outline{
+background:transparent;
+color:var(--c-blue);
+border:1px solid rgba(0,212,255,0.5);
+}
+.btn-outline:hover{
+background:rgba(0,212,255,0.1);
+box-shadow:var(--glow-blue);
+transform:translateY(-2px);
+border-color:var(--c-blue);
+}
+.btn-outline-purple{
+background:transparent;
+color:var(--c-purple);
+border:1px solid rgba(168,85,247,0.5);
+}
+.btn-outline-purple:hover{
+background:rgba(168,85,247,0.1);
+box-shadow:var(--glow-purple);
+transform:translateY(-2px);
+border-color:var(--c-purple);
+}
+.scroll-indicator{
+position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+display:flex;flex-direction:column;align-items:center;gap:8px;
+animation:fadeUp 1s ease 1.2s both;
+}
+.scroll-text{font-family:var(--font-mono);font-size:11px;letter-spacing:0.3em;color:rgba(0,212,255,0.4)}
+.scroll-line{width:1px;height:60px;background:linear-gradient(180deg,rgba(0,212,255,0.5),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:0.4;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.1)}}
+
+/* GLASS CARD */
+.glass-card{
+background:var(--c-glass);
+border:1px solid var(--c-border);
+border-radius:16px;
+backdrop-filter:blur(20px);
+transition:var(--transition);
+}
+.glass-card:hover{
+background:var(--c-glass2);
+border-color:rgba(0,212,255,0.3);
+box-shadow:0 8px 40px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.05);
+transform:translateY(-4px);
+}
+
+/* ABOUT */
+#about{padding:120px 0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about-text h3{
+font-family:var(--font-display);
+font-size:clamp(22px,3vw,32px);
+font-weight:700;letter-spacing:0.05em;
+color:#fff;margin-bottom:20px;
+}
+.about-text p{color:rgba(224,232,255,0.6);margin-bottom:16px;font-size:16px;line-height:1.8}
+.about-icons{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.about-icon-card{
+padding:20px;
+background:var(--c-glass);
+border:1px solid var(--c-border);
+border-radius:12px;
+text-align:center;
+transition:var(--transition);
+}
+.about-icon-card:hover{
+background:var(--c-glass2);
+border-color:rgba(0,212,255,0.4);
+box-shadow:var(--glow-blue);
+transform:translateY(-3px);
+}
+.about-icon-card .icon{font-size:28px;margin-bottom:8px;display:block}
+.about-icon-card span{font-size:13px;font-weight:600;letter-spacing:0.05em;color:rgba(224,232,255,0.7)}
+.about-visual{position:relative}
+.about-terminal{
+background:#000;
+border:1px solid rgba(0,212,255,0.3);
+border-radius:12px;padding:24px;
+font-family:var(--font-mono);font-size:13px;
+position:relative;overflow:hidden;
+}
+.about-terminal::before{
+content:'';position:absolute;top:0;left:0;right:0;height:36px;
+background:rgba(255,255,255,0.03);
+border-bottom:1px solid rgba(0,212,255,0.1);
+}
+.terminal-dots{
+position:absolute;top:12px;left:16px;
+display:flex;gap:6px;
+}
+.terminal-dots span{width:10px;height:10px;border-radius:50%}
+.dot-red{background:#ff5f57}
+.dot-yellow{background:#febc2e}
+.dot-green{background:#28c840}
+.terminal-body{margin-top:28px;color:rgba(0,212,255,0.8);line-height:2}
+.t-prompt{color:rgba(168,85,247,0.9)}
+.t-cmd{color:#fff}
+.t-out{color:rgba(0,212,255,0.6);font-size:12px}
+.t-cursor{
+display:inline-block;width:8px;height:14px;
+background:var(--c-blue);vertical-align:middle;
+animation:blink 1s step-end infinite;
+}
+
+/* PROJECTS */
+#projects{padding:120px 0;background:linear-gradient(180deg,transparent,rgba(6,9,15,0.8),transparent)}
+.project-controls{
+display:flex;flex-wrap:wrap;gap:16px;align-items:center;
+justify-content:space-between;margin-bottom:48px;
+}
+.search-wrap{position:relative;flex:1;min-width:240px;max-width:360px}
+.search-wrap input{
+width:100%;padding:12px 16px 12px 44px;
+background:var(--c-glass);
+border:1px solid var(--c-border);
+border-radius:8px;color:#e0e8ff;
+font-family:var(--font-body);font-size:15px;
+transition:var(--transition);outline:none;
+}
+.search-wrap input:focus{border-color:rgba(0,212,255,0.5);box-shadow:0 0 0 3px rgba(0,212,255,0.1)}
+.search-wrap input::placeholder{color:rgba(224,232,255,0.3)}
+.search-icon{
+position:absolute;left:14px;top:50%;transform:translateY(-50%);
+font-size:16px;color:rgba(0,212,255,0.5);pointer-events:none;
+}
+.filter-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.filter-btn{
+padding:8px 18px;
+background:var(--c-glass);
+border:1px solid var(--c-border);
+border-radius:100px;
+color:rgba(224,232,255,0.6);
+font-family:var(--font-body);font-size:13px;font-weight:600;
+letter-spacing:0.05em;cursor:none;
+transition:var(--transition);
+}
+.filter-btn:hover,.filter-btn.active{
+background:rgba(0,212,255,0.1);
+border-color:var(--c-blue);
+color:var(--c-blue);
+box-shadow:0 0 16px rgba(0,212,255,0.2);
+}
+.projects-grid{
+display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+gap:24px;
+}
+.project-card{
+padding:28px;border-radius:16px;
+background:var(--c-glass);
+border:1px solid var(--c-border);
+transition:var(--transition);
+cursor:none;position:relative;overflow:hidden;
+}
+.project-card::before{
+content:'';position:absolute;top:0;left:0;right:0;height:2px;
+background:linear-gradient(90deg,transparent,var(--c-blue),transparent);
+opacity:0;transition:opacity var(--transition);
+}
+.project-card:hover{
+transform:perspective(1000px) rotateY(2deg) rotateX(1deg) translateY(-6px);
+border-color:rgba(0,212,255,0.4);
+box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 30px rgba(0,212,255,0.1),inset 0 1px 0 rgba(255,255,255,0.05);
+background:var(--c-glass2);
+}
+.project-card:hover::before{opacity:1}
+.project-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+.project-icon{
+width:44px;height:44px;border-radius:10px;
+display:flex;align-items:center;justify-content:center;
+font-size:20px;
+background:linear-gradient(135deg,rgba(0,212,255,0.15),rgba(168,85,247,0.15));
+border:1px solid rgba(0,212,255,0.2);
+flex-shrink:0;
+}
+.project-lang{
+display:inline-flex;align-items:center;gap:6px;
+font-family:var(--font-mono);font-size:11px;
+padding:4px 10px;border-radius:100px;
+background:rgba(168,85,247,0.1);
+border:1px solid rgba(168,85,247,0.3);
+color:var(--c-purple);
+}
+.project-name{
+font-family:var(--font-display);
+font-size:16px;font-weight:700;
+color:#fff;margin-bottom:8px;
+letter-spacing:0.05em;
+}
+.project-desc{
+color:rgba(224,232,255,0.55);font-size:14px;
+line-height:1.7;margin-bottom:16px;
+display:-webkit-box;-webkit-line-clamp:3;
+-webkit-box-orient:vertical;overflow:hidden;
+}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.tag{
+font-size:11px;font-family:var(--font-mono);
+padding:3px 10px;border-radius:100px;
+background:rgba(0,212,255,0.08);
+border:1px solid rgba(0,212,255,0.2);
+color:rgba(0,212,255,0.8);
+}
+.project-footer{
+display:flex;align-items:center;justify-content:space-between;
+padding-top:16px;border-top:1px solid rgba(255,255,255,0.06);
+}
+.project-stats{display:flex;gap:16px}
+.stat{display:flex;align-items:center;gap:5px;font-size:13px;color:rgba(224,232,255,0.4)}
+.stat svg{width:14px;height:14px}
+.project-links{display:flex;gap:8px}
+.icon-btn{
+width:34px;height:34px;border-radius:8px;
+display:flex;align-items:center;justify-content:center;
+background:var(--c-glass);border:1px solid var(--c-border);
+color:rgba(224,232,255,0.6);
+text-decoration:none;cursor:none;
+transition:var(--transition);
+}
+.icon-btn:hover{
+background:rgba(0,212,255,0.1);
+border-color:var(--c-blue);
+color:var(--c-blue);
+box-shadow:var(--glow-blue);
+}
+.loading-projects{
+text-align:center;padding:80px 0;
+font-family:var(--font-mono);font-size:13px;
+color:rgba(0,212,255,0.5);letter-spacing:0.2em;
+}
+.loading-spin{
+display:inline-block;
+width:40px;height:40px;
+border:2px solid rgba(0,212,255,0.2);
+border-top-color:var(--c-blue);
+border-radius:50%;
+animation:spin 0.8s linear infinite;
+margin-bottom:16px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.no-projects{
+text-align:center;padding:60px;
+color:rgba(224,232,255,0.3);
+font-family:var(--font-mono);font-size:14px;
+}
+
+/* FEATURED */
+#featured{padding:120px 0}
+.featured-card{
+position:relative;padding:48px;border-radius:20px;
+background:linear-gradient(135deg,rgba(0,212,255,0.05),rgba(168,85,247,0.05));
+border:1px solid rgba(0,212,255,0.2);overflow:hidden;
+}
+.featured-card::before{
+content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+background:radial-gradient(ellipse at center,rgba(0,212,255,0.04) 0%,transparent 60%);
+animation:featuredScan 8s linear infinite;
+pointer-events:none;
+}
+@keyframes featuredScan{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.featured-badge{
+display:inline-flex;align-items:center;gap:8px;
+font-family:var(--font-mono);font-size:11px;letter-spacing:0.3em;
+color:var(--c-blue);padding:6px 16px;
+border:1px solid rgba(0,212,255,0.3);border-radius:100px;
+background:rgba(0,212,255,0.05);margin-bottom:24px;
+}
+.featured-badge .dot{
+width:6px;height:6px;border-radius:50%;
+background:var(--c-blue);
+box-shadow:0 0 8px var(--c-blue);
+animation:dotPulse 2s ease-in-out infinite;
+}
+@keyframes dotPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
+.featured-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.featured-info h2{
+font-family:var(--font-display);
+font-size:clamp(24px,4vw,40px);font-weight:800;
+letter-spacing:0.05em;color:#fff;
+margin-bottom:16px;line-height:1.2;
+}
+.featured-info p{color:rgba(224,232,255,0.6);margin-bottom:24px;font-size:16px;line-height:1.8}
+.featured-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.featured-tag{
+font-size:12px;font-family:var(--font-mono);
+padding:5px 14px;border-radius:100px;
+background:rgba(168,85,247,0.1);
+border:1px solid rgba(168,85,247,0.3);
+color:var(--c-purple);
+}
+.featured-links{display:flex;gap:12px;flex-wrap:wrap}
+.featured-preview{
+position:relative;border-radius:12px;overflow:hidden;
+border:1px solid rgba(0,212,255,0.2);
+background:#000;
+aspect-ratio:16/10;
+display:flex;align-items:center;justify-content:center;
+}
+.featured-preview-inner{
+width:100%;height:100%;
+background:linear-gradient(135deg,var(--c-dark2),rgba(0,212,255,0.05),var(--c-dark2));
+display:flex;align-items:center;justify-content:center;
+position:relative;overflow:hidden;
+}
+.featured-preview-inner::before{
+content:'';position:absolute;inset:0;
+background:
+repeating-linear-gradient(0deg,transparent,transparent 30px,rgba(0,212,255,0.03) 30px,rgba(0,212,255,0.03) 31px),
+repeating-linear-gradient(90deg,transparent,transparent 30px,rgba(0,212,255,0.03) 30px,rgba(0,212,255,0.03) 31px);
+}
+.featured-glyph{
+font-family:var(--font-display);
+font-size:80px;font-weight:900;
+background:linear-gradient(135deg,rgba(0,212,255,0.2),rgba(168,85,247,0.2));
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+filter:drop-shadow(0 0 30px rgba(0,212,255,0.3));
+position:relative;z-index:1;
+}
+.preview-glow{
+position:absolute;
+width:200px;height:200px;
+background:radial-gradient(circle,rgba(0,212,255,0.15),transparent 70%);
+animation:previewGlow 4s ease-in-out infinite;
+}
+@keyframes previewGlow{
+0%,100%{transform:scale(1);opacity:0.5}
+50%{transform:scale(1.3);opacity:1}
+}
+
+/* SKILLS */
+#skills{padding:120px 0;background:linear-gradient(180deg,transparent,rgba(6,9,15,0.8),transparent)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:20px}
+.skill-item{
+padding:24px 16px;
+background:var(--c-glass);
+border:1px solid var(--c-border);
+border-radius:14px;text-align:center;
+transition:var(--transition);cursor:default;
+}
+.skill-item:hover{
+background:var(--c-glass2);
+border-color:rgba(0,212,255,0.4);
+box-shadow:var(--glow-blue);
+transform:translateY(-4px) scale(1.02);
+}
+.skill-icon{
+font-size:36px;margin-bottom:12px;display:block;
+filter:drop-shadow(0 0 8px rgba(0,212,255,0.3));
+}
+.skill-name{
+font-family:var(--font-body);font-size:14px;font-weight:700;
+letter-spacing:0.05em;color:rgba(224,232,255,0.8);
+margin-bottom:10px;
+}
+.skill-bar-wrap{
+width:100%;height:3px;background:rgba(255,255,255,0.08);
+border-radius:2px;overflow:hidden;
+}
+.skill-bar{
+height:100%;border-radius:2px;
+background:linear-gradient(90deg,var(--c-blue),var(--c-purple));
+box-shadow:0 0 8px rgba(0,212,255,0.6);
+width:0%;transition:width 1.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* STATS */
+#stats{padding:80px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.stat-card{
+padding:40px 24px;text-align:center;
+background:var(--c-glass);
+border:1px solid var(--c-border);
+border-radius:16px;
+position:relative;overflow:hidden;
+transition:var(--transition);
+}
+.stat-card::before{
+content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+width:60%;height:2px;
+background:linear-gradient(90deg,transparent,var(--c-blue),transparent);
+opacity:0;transition:opacity var(--transition);
+}
+.stat-card:hover::before{opacity:1}
+.stat-card:hover{
+border-color:rgba(0,212,255,0.4);
+box-shadow:0 20px 60px rgba(0,0,0,0.3),0 0 30px rgba(0,212,255,0.08);
+transform:translateY(-4px);
+}
+.stat-num{
+font-family:var(--font-display);
+font-size:clamp(32px,5vw,52px);
+font-weight:900;letter-spacing:0.05em;
+background:linear-gradient(135deg,var(--c-blue),var(--c-purple));
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+line-height:1;margin-bottom:8px;
+}
+.stat-label{
+font-size:13px;letter-spacing:0.1em;
+color:rgba(224,232,255,0.4);text-transform:uppercase;font-weight:600;
+}
+.stat-icon{font-size:20px;margin-bottom:12px;display:block;opacity:0.6}
+
+/* CONTACT */
+#contact{padding:120px 0}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.contact-info h3{
+font-family:var(--font-display);
+font-size:clamp(20px,3vw,28px);font-weight:700;
+color:#fff;margin-bottom:16px;
+}
+.contact-info p{color:rgba(224,232,255,0.55);margin-bottom:32px;font-size:15px;line-height:1.8}
+.contact-links{display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+.contact-link{
+display:flex;align-items:center;gap:14px;
+padding:14px 18px;
+background:var(--c-glass);
+border:1px solid var(--c-border);
+border-radius:10px;
+color:rgba(224,232,255,0.7);
+text-decoration:none;
+transition:var(--transition);font-size:15px;
+}
+.contact-link:hover{
+background:rgba(0,212,255,0.08);
+border-color:rgba(0,212,255,0.4);
+color:var(--c-blue);box-shadow:var(--glow-blue);
+}
+.contact-link-icon{font-size:18px;flex-shrink:0}
+.social-links{display:flex;gap:12px;flex-wrap:wrap}
+.social-link{
+width:44px;height:44px;border-radius:10px;
+display:flex;align-items:center;justify-content:center;
+background:var(--c-glass);border:1px solid var(--c-border);
+color:rgba(224,232,255,0.6);font-size:18px;
+text-decoration:none;cursor:none;
+transition:var(--transition);
+}
+.social-link:hover{
+background:rgba(0,212,255,0.1);
+border-color:var(--c-blue);color:var(--c-blue);
+box-shadow:var(--glow-blue);
+}
+.contact-form{
+background:var(--c-glass);
+border:1px solid var(--c-border);
+border-radius:16px;padding:40px;
+}
+.form-group{margin-bottom:20px}
+.form-label{
+display:block;
+font-family:var(--font-mono);font-size:11px;
+letter-spacing:0.2em;color:rgba(0,212,255,0.7);
+text-transform:uppercase;margin-bottom:8px;
+}
+.form-input,.form-textarea{
+width:100%;padding:14px 16px;
+background:rgba(0,0,0,0.3);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:8px;color:#e0e8ff;
+font-family:var(--font-body);font-size:15px;
+transition:var(--transition);outline:none;resize:none;
+}
+.form-input:focus,.form-textarea:focus{
+border-color:rgba(0,212,255,0.5);
+box-shadow:0 0 0 3px rgba(0,212,255,0.08);
+}
+.form-textarea{height:120px;resize:vertical}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(224,232,255,0.2)}
+.btn-submit{
+width:100%;padding:16px;border-radius:8px;
+background:linear-gradient(135deg,var(--c-blue),var(--c-purple));
+color:#fff;border:none;cursor:none;
+font-family:var(--font-body);font-size:15px;font-weight:700;
+letter-spacing:0.1em;text-transform:uppercase;
+transition:var(--transition);position:relative;overflow:hidden;
+}
+.btn-submit:hover{
+box-shadow:0 0 40px rgba(0,212,255,0.4),0 0 60px rgba(168,85,247,0.2);
+transform:translateY(-2px);
+}
+.btn-submit:active{transform:translateY(0)}
+.form-success{
+text-align:center;padding:24px;
+background:rgba(0,212,255,0.05);
+border:1px solid rgba(0,212,255,0.2);
+border-radius:8px;
+color:var(--c-blue);
+font-family:var(--font-mono);font-size:13px;
+display:none;
+}
+.form-success.show{display:block}
+
+/* FOOTER */
+footer{
+padding:48px 0;
+border-top:1px solid rgba(255,255,255,0.05);
+text-align:center;
+background:linear-gradient(180deg,transparent,rgba(0,0,0,0.5));
+}
+.footer-logo{
+font-family:var(--font-display);
+font-size:24px;font-weight:900;
+letter-spacing:0.2em;
+background:linear-gradient(90deg,var(--c-blue),var(--c-purple));
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+margin-bottom:8px;
+filter:drop-shadow(0 0 8px rgba(0,212,255,0.3));
+}
+.footer-tag{
+font-family:var(--font-mono);font-size:11px;
+letter-spacing:0.3em;color:rgba(0,212,255,0.4);
+margin-bottom:20px;
+}
+.footer-copy{
+font-size:13px;color:rgba(224,232,255,0.25);
+font-family:var(--font-mono);
+}
+/* LIGHT MODE */
+body.light{
+--c-dark:#f0f4ff;--c-dark2:#e4eaf7;--c-dark3:#d8e0f0;
+--c-glass:rgba(0,0,0,0.04);--c-glass2:rgba(0,0,0,0.07);
+color:#1a1a2e;
+}
+body.light nav{background:rgba(240,244,255,0.9)}
+body.light .project-name{color:#1a1a2e}
+body.light .about-terminal{background:#1a1a2e}
+/* REVEAL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* MOBILE */
+@media(max-width:900px){
+.about-grid,.featured-grid,.contact-grid{grid-template-columns:1fr}
+.featured-preview{aspect-ratio:16/8}
+.featured-card{padding:32px 24px}
+}
+@media(max-width:700px){
+.nav-links{display:none}
+.hamburger{display:flex}
+.container{padding:0 20px}
+#hero{padding:100px 20px 60px}
+.hero-btns{gap:12px}
+.btn{padding:12px 22px;font-size:13px}
+.projects-grid{grid-template-columns:1fr}
+.about-icons{grid-template-columns:1fr 1fr}
+.skills-grid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+section{padding:80px 0}
+.project-controls{flex-direction:column;align-items:flex-start}
+.search-wrap{max-width:100%;width:100%}
+.contact-form{padding:24px}
+body{cursor:auto}
+#cursor,#cursor-trail{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading">
+<div class="loading-logo">VIONIX</div>
+<div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+<div class="loading-text">INITIALIZING SYSTEMS...</div>
+</div>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-trail"></div>
+
+<!-- PARTICLES -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+<a href="#hero" class="nav-logo">VIONIX</a>
+<div class="nav-links">
+<a href="#about">About</a>
+<a href="#projects">Projects</a>
+<a href="#skills">Skills</a>
+<a href="#stats">Stats</a>
+<a href="#contact">Contact</a>
+</div>
+<div class="nav-right">
+<button class="theme-toggle" id="themeToggle" title="Toggle theme">🌙</button>
+<button class="hamburger" id="hamburger" aria-label="Menu">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+<a href="#about" onclick="closeMobile()">About</a>
+<a href="#projects" onclick="closeMobile()">Projects</a>
+<a href="#skills" onclick="closeMobile()">Skills</a>
+<a href="#stats" onclick="closeMobile()">Stats</a>
+<a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+<div class="hero-bg-orb orb1"></div>
+<div class="hero-bg-orb orb2"></div>
+<div class="hero-bg-orb orb3"></div>
+<div class="hero-content">
+<div class="hero-eyebrow">⬡ NEXT-GEN TECH SOLUTIONS ⬡</div>
+<div class="hero-logo-wrap">
+<img src="1778168428798_image.png" alt="VIONIX Logo" class="hero-logo-img" onerror="this.style.display='none';document.getElementById('hero-text-logo').style.display='block'"/>
+<div id="hero-text-logo" style="display:none;font-family:var(--font-display);font-size:clamp(50px,10vw,100px);font-weight:900;letter-spacing:0.15em;background:linear-gradient(135deg,var(--c-blue),var(--c-purple),var(--c-blue));background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:logoGradient 3s ease infinite,logoPulse 2s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(0,212,255,0.4))">VIONIX</div>
+</div>
+<div class="hero-tagline">Innovating the Future <span>Through Code</span></div>
+<div class="hero-btns">
+<a href="#projects" class="btn btn-primary">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+View Projects
+</a>
+<a href="https://github.com/vionix" target="_blank" class="btn btn-outline">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+GitHub Profile
+</a>
+<a href="#contact" class="btn btn-outline-purple">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2-2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+Contact Us
+</a>
+</div>
+</div>
+<div class="scroll-indicator">
+<span class="scroll-text">SCROLL</span>
+<div class="scroll-line"></div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+<div class="section-header reveal">
+<div class="section-tag">// ABOUT US</div>
+<h2 class="section-title">Who We Are</h2>
+<p class="section-sub">A team of visionary engineers and designers building tomorrow's digital infrastructure today.</p>
+</div>
+<div class="about-grid">
+<div class="about-text reveal-left">
+<h3>Engineering the Digital Frontier</h3>
+<p>VIONIX is a next-generation technology company at the intersection of artificial intelligence, cloud computing, and open-source innovation. We don't just write code — we architect the future.</p>
+<p>Founded by developers passionate about pushing the limits of what's technically possible, we specialize in building scalable, intelligent systems that solve real-world problems with elegance and precision.</p>
+<p>From AI-powered platforms to enterprise cloud solutions, our portfolio represents years of relentless innovation and a commitment to open-source excellence.</p>
+<div class="about-icons">
+<div class="about-icon-card">
+<span class="icon">🤖</span>
+<span>Artificial Intelligence</span>
+</div>
+<div class="about-icon-card">
+<span class="icon">🌐</span>
+<span>Web Development</span>
+</div>
+<div class="about-icon-card">
+<span class="icon">☁️</span>
+<span>Cloud Infrastructure</span>
+</div>
+<div class="about-icon-card">
+<span class="icon">🔓</span>
+<span>Open Source</span>
+</div>
+</div>
+</div>
+<div class="about-visual reveal-right">
+<div class="about-terminal">
+<div class="terminal-dots">
+<span class="dot-red"></span>
+<span class="dot-yellow"></span>
+<span class="dot-green"></span>
+</div>
+<div class="terminal-body" id="terminal-body">
+<div><span class="t-prompt">vionix@system</span><span style="color:rgba(255,255,255,0.4)">:</span><span style="color:var(--c-blue)">~</span> <span class="t-cmd" id="term-line-1"></span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="container">
+<div class="section-header reveal">
+<div class="section-tag">// PROJECTS</div>
+<h2 class="section-title">GitHub Repository</h2>
+<p class="section-sub">Live projects fetched directly from GitHub — explore, filter, and discover our open source work.</p>
+</div>
+<div class="project-controls">
+<div class="search-wrap">
+<span class="search-icon">🔍</span>
+<input type="text" id="searchInput" placeholder="Search projects..." oninput="filterProjects()"/>
+</div>
+<div class="filter-tabs" id="filterTabs">
+<button class="filter-btn active" data-filter="all" onclick="setFilter('all',this)">All</button>
+<button class="filter-btn" data-filter="JavaScript" onclick="setFilter('JavaScript',this)">JavaScript</button>
+<button class="filter-btn" data-filter="Python" onclick="setFilter('Python',this)">Python</button>
+<button class="filter-btn" data-filter="TypeScript" onclick="setFilter('TypeScript',this)">TypeScript</button>
+<button class="filter-btn" data-filter="HTML" onclick="setFilter('HTML',this)">HTML/CSS</button>
+<button class="filter-btn" data-filter="Other" onclick="setFilter('Other',this)">Other</button>
+</div>
+</div>
+<div id="projects-container">
+<div class="loading-projects">
+<div class="loading-spin"></div>
+<div>FETCHING REPOSITORIES...</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FEATURED PROJECT -->
+<section id="featured">
+<div class="container">
+<div class="section-header reveal">
+<div class="section-tag">// FEATURED</div>
+<h2 class="section-title">Flagship Project</h2>
+</div>
+<div class="featured-card reveal">
+<div class="featured-badge"><div class="dot"></div> LIVE PROJECT</div>
+<div class="featured-grid">
+<div class="featured-info">
+<h2>VIONIX AI Platform</h2>
+<p>A full-stack AI-powered platform combining real-time machine learning inference, intelligent data pipelines, and a sleek React dashboard. Built to handle enterprise-scale workloads with sub-100ms response times.</p>
+<div class="featured-tags">
+<span class="featured-tag">React</span>
+<span class="featured-tag">Python</span>
+<span class="featured-tag">TensorFlow</span>
+<span class="featured-tag">Docker</span>
+<span class="featured-tag">MongoDB</span>
+<span class="featured-tag">AWS</span>
+</div>
+<div class="featured-links">
+<a href="https://github.com/vionix" target="_blank" class="btn btn-primary">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+View Source
+</a>
+<a href="#" class="btn btn-outline">🚀 Live Demo</a>
+</div>
+</div>
+<div class="featured-preview">
+<div class="featured-preview-inner">
+<div class="preview-glow"></div>
+<div class="featured-glyph">VX</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="container">
+<div class="section-header reveal">
+<div class="section-tag">// TECH STACK</div>
+<h2 class="section-title">Skills & Technologies</h2>
+<p class="section-sub">The tools and technologies powering VIONIX's cutting-edge solutions.</p>
+</div>
+<div class="skills-grid" id="skills-grid">
+</div>
+</div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+<div class="container">
+<div class="section-header reveal">
+<div class="section-tag">// GITHUB STATS</div>
+<h2 class="section-title">By The Numbers</h2>
+</div>
+<div class="stats-grid" id="stats-grid">
+<div class="stat-card reveal">
+<span class="stat-icon">📦</span>
+<div class="stat-num" data-target="0" id="stat-repos">--</div>
+<div class="stat-label">Repositories</div>
+</div>
+<div class="stat-card reveal">
+<span class="stat-icon">⭐</span>
+<div class="stat-num" data-target="0" id="stat-stars">--</div>
+<div class="stat-label">Total Stars</div>
+</div>
+<div class="stat-card reveal">
+<span class="stat-icon">👥</span>
+<div class="stat-num" data-target="0" id="stat-followers">--</div>
+<div class="stat-label">Followers</div>
+</div>
+<div class="stat-card reveal">
+<span class="stat-icon">🍴</span>
+<div class="stat-num" data-target="0" id="stat-forks">--</div>
+<div class="stat-label">Total Forks</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+<div class="section-header reveal">
+<div class="section-tag">// CONTACT</div>
+<h2 class="section-title">Get In Touch</h2>
+<p class="section-sub">Have a project in mind? Let's build the future together.</p>
+</div>
+<div class="contact-grid">
+<div class="contact-info reveal-left">
+<h3>Let's Build Something Extraordinary</h3>
+<p>Whether you're looking to collaborate, hire, or just explore what's possible — we'd love to hear from you. Our team responds within 24 hours.</p>
+<div class="contact-links">
+<a href="mailto:hello@vionix.dev" class="contact-link">
+<span class="contact-link-icon">📧</span>
+hello@vionix.dev
+</a>
+<a href="https://github.com/vionix" target="_blank" class="contact-link">
+<span class="contact-link-icon">💻</span>
+github.com/vionix
+</a>
+<a href="#" class="contact-link">
+<span class="contact-link-icon">🌐</span>
+www.vionix.dev
+</a>
+</div>
+<div class="social-links">
+<a href="#" class="social-link" title="GitHub">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+</a>
+<a href="#" class="social-link" title="Twitter">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.256 5.63 5.908-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+</a>
+<a href="#" class="social-link" title="LinkedIn">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+</a>
+<a href="#" class="social-link" title="Discord">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.074.11 18.09.12 18.1a19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"/></svg>
+</a>
+</div>
+</div>
+<div class="reveal-right">
+<div class="contact-form">
+<div class="form-group">
+<label class="form-label">Your Name</label>
+<input type="text" class="form-input" placeholder="John Doe" id="f-name"/>
+</div>
+<div class="form-group">
+<label class="form-label">Email Address</label>
+<input type="email" class="form-input" placeholder="john@company.com" id="f-email"/>
+</div>
+<div class="form-group">
+<label class="form-label">Subject</label>
+<input type="text" class="form-input" placeholder="Project Collaboration" id="f-subject"/>
+</div>
+<div class="form-group">
+<label class="form-label">Message</label>
+<textarea class="form-textarea" placeholder="Tell us about your project..." id="f-message"></textarea>
+</div>
+<button class="btn-submit" onclick="submitForm()">⚡ Send Message</button>
+<div class="form-success" id="form-success">
+✅ Message sent successfully! We'll respond within 24 hours.
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="footer-logo">VIONIX</div>
+<div class="footer-tag">// INNOVATING THE FUTURE THROUGH CODE</div>
+<div class="footer-copy">© 2026 VIONIX. All Rights Reserved. | Built with ⚡ by the VIONIX Team</div>
+</div>
+</footer>
+
+<script>
+/* ============ LOADING SCREEN ============ */
+window.addEventListener('load',()=>{
+setTimeout(()=>{
+document.getElementById('loading').classList.add('hidden');
+},2200);
+});
+
+/* ============ CUSTOM CURSOR ============ */
+const cursor=document.getElementById('cursor');
+const trail=document.getElementById('cursor-trail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',(e)=>{
+mx=e.clientX;my=e.clientY;
+cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function animateTrail(){
+tx+=(mx-tx)*0.12;ty+=(my-ty)*0.12;
+trail.style.left=tx+'px';trail.style.top=ty+'px';
+requestAnimationFrame(animateTrail);
+}
+animateTrail();
+
+/* ============ PARTICLES ============ */
+const canvas=document.getElementById('particles-canvas');
+const ctx=canvas.getContext('2d');
+let W,H,particles=[];
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();
+window.addEventListener('resize',resize);
+class Particle{
+constructor(){this.reset()}
+reset(){
+this.x=Math.random()*W;
+this.y=Math.random()*H;
+this.vx=(Math.random()-0.5)*0.3;
+this.vy=(Math.random()-0.5)*0.3;
+this.size=Math.random()*1.5+0.2;
+this.life=Math.random();
+this.maxLife=Math.random()*0.8+0.2;
+this.color=Math.random()>0.5?'0,212,255':'168,85,247';
+}
+update(){
+this.x+=this.vx;this.y+=this.vy;
+this.life+=0.003;
+if(this.life>this.maxLife||this.x<0||this.x>W||this.y<0||this.y>H)this.reset();
+}
+draw(){
+const a=Math.sin((this.life/this.maxLife)*Math.PI)*0.6;
+ctx.beginPath();
+ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+ctx.fillStyle=`rgba(${this.color},${a})`;
+ctx.fill();
+}
+}
+for(let i=0;i<180;i++)particles.push(new Particle());
+function animateParticles(){
+ctx.clearRect(0,0,W,H);
+particles.forEach(p=>{p.update();p.draw()});
+// Draw connections
+for(let i=0;i<particles.length;i++){
+for(let j=i+1;j<particles.length;j++){
+const dx=particles[i].x-particles[j].x;
+const dy=particles[i].y-particles[j].y;
+const dist=Math.sqrt(dx*dx+dy*dy);
+if(dist<80){
+ctx.beginPath();
+ctx.moveTo(particles[i].x,particles[i].y);
+ctx.lineTo(particles[j].x,particles[j].y);
+ctx.strokeStyle=`rgba(0,212,255,${(1-dist/80)*0.08})`;
+ctx.lineWidth=0.5;
+ctx.stroke();
+}
+}
+}
+requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+/* ============ NAV ============ */
+window.addEventListener('scroll',()=>{
+document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+});
+document.getElementById('hamburger').addEventListener('click',()=>{
+document.getElementById('mobileMenu').classList.toggle('open');
+});
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open')}
+
+/* ============ THEME TOGGLE ============ */
+const themeBtn=document.getElementById('themeToggle');
+let isDark=true;
+themeBtn.addEventListener('click',()=>{
+isDark=!isDark;
+document.body.classList.toggle('light',!isDark);
+themeBtn.textContent=isDark?'🌙':'☀️';
+});
+
+/* ============ SCROLL REVEAL ============ */
+const reveals=document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+const revealObs=new IntersectionObserver((entries)=>{
+entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revealObs.unobserve(e.target)}});
+},{threshold:0.1});
+reveals.forEach(r=>revealObs.observe(r));
+
+/* ============ TERMINAL ANIMATION ============ */
+const termLines=[
+{prompt:'vionix@system:~$ ',cmd:'git clone vionix/ai-platform',delay:50},
+{prompt:'',cmd:'Cloning into ai-platform... ✓',isOut:true,delay:30},
+{prompt:'vionix@system:~$ ',cmd:'npm run build',delay:50},
+{prompt:'',cmd:'Building for production... ✓',isOut:true,delay:30},
+{prompt:'vionix@system:~$ ',cmd:'docker-compose up -d',delay:50},
+{prompt:'',cmd:'All services running ⚡',isOut:true,delay:30},
+{prompt:'vionix@system:~$ ',cmd:'echo "VIONIX Online"',delay:50},
+{prompt:'',cmd:'VIONIX Online 🚀',isOut:true,delay:30},
+];
+let termIdx=0,charIdx=0,termBody=document.getElementById('terminal-body');
+function typeTerminal(){
+if(termIdx>=termLines.length){termIdx=0;termBody.innerHTML='';charIdx=0;}
+const line=termLines[termIdx];
+if(charIdx===0){
+const d=document.createElement('div');
+if(line.isOut){d.className='t-out';d.textContent=line.cmd;termBody.appendChild(d);termIdx++;charIdx=0;setTimeout(typeTerminal,600);}
+else{
+d.innerHTML=`<span class="t-prompt">${line.prompt}</span><span class="t-cmd" id="tc-${termIdx}"></span><span class="t-cursor"></span>`;
+termBody.appendChild(d);
+charIdx=1;setTimeout(typeChar,line.delay);
+}
+}
+}
+function typeChar(){
+const line=termLines[termIdx];
+const el=document.getElementById(`tc-${termIdx}`);
+if(!el){termIdx++;charIdx=0;setTimeout(typeTerminal,300);return}
+if(charIdx<=line.cmd.length){
+el.textContent=line.cmd.slice(0,charIdx);
+charIdx++;setTimeout(typeChar,line.delay);
+}else{
+const cursor=termBody.querySelector('.t-cursor');
+if(cursor)cursor.remove();
+termIdx++;charIdx=0;
+setTimeout(typeTerminal,700);
+}
+}
+setTimeout(typeTerminal,2500);
+
+/* ============ SKILLS ============ */
+const skills=[
+{name:'React',icon:'⚛️',level:95},
+{name:'Node.js',icon:'🟢',level:90},
+{name:'Python',icon:'🐍',level:88},
+{name:'MongoDB',icon:'🍃',level:82},
+{name:'Docker',icon:'🐳',level:85},
+{name:'Cloud/AWS',icon:'☁️',level:78},
+{name:'MySQL',icon:'🗄️',level:80},
+{name:'AI/ML',icon:'🤖',level:75},
+{name:'TypeScript',icon:'📘',level:88},
+{name:'GraphQL',icon:'◈',level:72},
+{name:'Redis',icon:'🔴',level:70},
+{name:'Kubernetes',icon:'🎡',level:65},
+];
+const sg=document.getElementById('skills-grid');
+skills.forEach(s=>{
+const d=document.createElement('div');
+d.className='skill-item';
+d.innerHTML=`<span class="skill-icon">${s.icon}</span><div class="skill-name">${s.name}</div><div class="skill-bar-wrap"><div class="skill-bar" data-level="${s.level}"></div></div>`;
+sg.appendChild(d);
+});
+const skillObs=new IntersectionObserver((entries)=>{
+entries.forEach(e=>{
+if(e.isIntersecting){
+e.target.querySelectorAll('.skill-bar').forEach(b=>{
+b.style.width=b.dataset.level+'%';
+});
+skillObs.unobserve(e.target);
+}
+});
+},{threshold:0.1});
+skillObs.observe(sg);
+
+/* ============ GITHUB API ============ */
+const GH_USER='torvalds'; // Demo: using a well-known public account
+let allRepos=[],activeFilter='all';
+async function fetchGitHub(){
+try{
+const [userRes,reposRes]=await Promise.all([
+fetch(`https://api.github.com/users/${GH_USER}`),
+fetch(`https://api.github.com/users/${GH_USER}/repos?sort=stars&per_page=30`)
+]);
+if(userRes.ok){
+const u=await userRes.json();
+animateCount('stat-repos',u.public_repos||0);
+animateCount('stat-followers',u.followers||0);
+}
+if(reposRes.ok){
+allRepos=await reposRes.json();
+let totalStars=0,totalForks=0;
+allRepos.forEach(r=>{totalStars+=r.stargazers_count||0;totalForks+=r.forks_count||0});
+animateCount('stat-stars',totalStars);
+animateCount('stat-forks',totalForks);
+renderProjects();
+}
+}catch(e){
+renderDemoProjects();
+}
+}
+function animateCount(id,target){
+const el=document.getElementById(id);
+if(!el)return;
+const formatted=target>999?Math.round(target/100)/10+'K':target;
+let start=0;const dur=1500;const startTime=performance.now();
+function step(now){
+const t=Math.min((now-startTime)/dur,1);
+const val=Math.floor(t*target);
+el.textContent=val>999?(Math.round(val/100)/10)+'K':val;
+if(t<1)requestAnimationFrame(step);
+else el.textContent=typeof formatted==='number'?formatted:formatted;
+}
+requestAnimationFrame(step);
+}
+const LANG_COLORS={
+JavaScript:'#f7df1e',TypeScript:'#3178c6',Python:'#3572a5',
+HTML:'#e34c26',CSS:'#563d7c',Go:'#00add8',Rust:'#dea584',
+'C++':'#f34b7d',Java:'#b07219',Ruby:'#701516',
+PHP:'#4f5d95',Swift:'#f05138',Kotlin:'#a97bff',
+};
+function getIcon(name=''){
+const n=name.toLowerCase();
+if(n.includes('ai')||n.includes('ml')||n.includes('neural'))return'🤖';
+if(n.includes('web')||n.includes('site')||n.includes('frontend'))return'🌐';
+if(n.includes('api')||n.includes('server')||n.includes('backend'))return'⚡';
+if(n.includes('cloud')||n.includes('docker')||n.includes('k8s'))return'☁️';
+if(n.includes('data')||n.includes('db')||n.includes('sql'))return'🗄️';
+if(n.includes('mobile')||n.includes('android')||n.includes('ios'))return'📱';
+if(n.includes('game'))return'🎮';
+if(n.includes('security')||n.includes('auth'))return'🔒';
+return'💻';
+}
+function renderProjects(){
+const container=document.getElementById('projects-container');
+const search=document.getElementById('searchInput').value.toLowerCase();
+let repos=allRepos.filter(r=>!r.fork);
+if(activeFilter!=='all'){
+if(activeFilter==='Other')repos=repos.filter(r=>!['JavaScript','TypeScript','Python','HTML'].includes(r.language));
+else repos=repos.filter(r=>r.language===activeFilter);
+}
+if(search)repos=repos.filter(r=>(r.name+' '+(r.description||'')).toLowerCase().includes(search));
+if(repos.length===0){container.innerHTML='<div class="no-projects">🔭 No projects found matching your search.</div>';return}
+container.innerHTML=`<div class="projects-grid">${repos.map(r=>projectCard(r)).join('')}</div>`;
+}
+function projectCard(r){
+const lang=r.language||'Unknown';
+const color=LANG_COLORS[lang]||'#888';
+const tags=[lang,...(r.topics||[]).slice(0,3)].filter(Boolean).slice(0,4);
+const icon=getIcon(r.name+(r.description||''));
+return `<div class="project-card">
+<div class="project-header">
+<div class="project-icon">${icon}</div>
+<span class="project-lang"><span style="width:8px;height:8px;border-radius:50%;background:${color};display:inline-block"></span>${lang}</span>
+</div>
+<div class="project-name">${r.name}</div>
+<div class="project-desc">${r.description||'A VIONIX open-source project pushing the boundaries of what\'s possible.'}</div>
+<div class="project-tags">${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+<div class="project-footer">
+<div class="project-stats">
+<span class="stat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14 2 9.27l6.91-1.01z"/></svg>${r.stargazers_count||0}</span>
+<span class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 1-1 2-2 2H8c-1 0-2-1-2-2V9M12 15v-3"/></svg>${r.forks_count||0}</span>
+</div>
+<div class="project-links">
+<a href="${r.html_url}" target="_blank" class="icon-btn" title="GitHub">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844a9.59 9.59 0 012.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+</a>
+${r.homepage?`<a href="${r.homepage}" target="_blank" class="icon-btn" title="Live Demo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>`:''}
+</div>
+</div>
+</div>`;
+}
+function renderDemoProjects(){
+const demos=[
+{name:'vionix-ai-core',description:'Neural network inference engine with real-time processing and CUDA acceleration.',language:'Python',stargazers_count:1240,forks_count:87,html_url:'#',homepage:'#',topics:['ai','ml','cuda']},
+{name:'vionix-dashboard',description:'Modern React admin dashboard with glassmorphism UI and real-time data visualization.',language:'TypeScript',stargazers_count:892,forks_count:124,html_url:'#',homepage:'#',topics:['react','dashboard','ui']},
+{name:'nexus-api',description:'High-performance REST & GraphQL API framework built on Node.js with sub-10ms response times.',language:'JavaScript',stargazers_count:654,forks_count:45,html_url:'#',homepage:null,topics:['api','nodejs','graphql']},
+{name:'cloud-orchestrator',description:'Kubernetes-based microservice orchestration platform with auto-scaling and self-healing.',language:'Go',stargazers_count:2100,forks_count:230,html_url:'#',homepage:'#',topics:['kubernetes','cloud','docker']},
+{name:'vionix-ml-pipeline',description:'End-to-end machine learning pipeline with automated feature engineering and model deployment.',language:'Python',stargazers_count:445,forks_count:67,html_url:'#',homepage:null,topics:['ml','pipeline','mlops']},
+{name:'quantum-db',description:'Next-gen distributed database with vector search and temporal data support.',language:'Rust',stargazers_count:1890,forks_count:156,html_url:'#',homepage:'#',topics:['database','rust','vector']},
+];
+allRepos=demos;
+animateCount('stat-repos',demos.length);
+animateCount('stat-stars',demos.reduce((a,r)=>a+r.stargazers_count,0));
+animateCount('stat-followers',891);
+animateCount('stat-forks',demos.reduce((a,r)=>a+r.forks_count,0));
+renderProjects();
+}
+function filterProjects(){renderProjects()}
+function setFilter(f,btn){
+activeFilter=f;
+document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+renderProjects();
+}
+fetchGitHub();
+
+/* ============ 3D TILT on project cards (mousemove) ============ */
+document.addEventListener('mousemove',(e)=>{
+document.querySelectorAll('.project-card').forEach(card=>{
+const rect=card.getBoundingClientRect();
+const cx=rect.left+rect.width/2;
+const cy=rect.top+rect.height/2;
+const dx=(e.clientX-cx)/rect.width;
+const dy=(e.clientY-cy)/rect.height;
+const dist=Math.sqrt(dx*dx+dy*dy);
+if(dist<0.8){
+card.style.transform=`perspective(1000px) rotateY(${dx*8}deg) rotateX(${-dy*8}deg) translateY(-6px)`;
+}else{
+card.style.transform='';
+}
+});
+});
+
+/* ============ CONTACT FORM ============ */
+function submitForm(){
+const name=document.getElementById('f-name').value.trim();
+const email=document.getElementById('f-email').value.trim();
+if(!name||!email){alert('Please fill in your name and email.');return}
+const btn=document.querySelector('.btn-submit');
+btn.textContent='⏳ Sending...';btn.disabled=true;
+setTimeout(()=>{
+btn.textContent='⚡ Send Message';btn.disabled=false;
+document.getElementById('form-success').classList.add('show');
+document.getElementById('f-name').value='';
+document.getElementById('f-email').value='';
+document.getElementById('f-subject').value='';
+document.getElementById('f-message').value='';
+setTimeout(()=>document.getElementById('form-success').classList.remove('show'),5000);
+},1500);
+}
+
+/* ============ STATS INTERSECTION ============ */
+const statsObs=new IntersectionObserver((entries)=>{
+if(entries[0].isIntersecting){fetchGitHub();statsObs.disconnect()}
+},{threshold:0.3});
+const statsEl=document.getElementById('stats-grid');
+if(statsEl)statsObs.observe(statsEl);
+</script>
+</body>
+</html>
